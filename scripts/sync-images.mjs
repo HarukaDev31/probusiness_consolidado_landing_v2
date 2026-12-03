@@ -73,6 +73,12 @@ const USED = [
   'sections/12-footer/logo-large.svg',
   'sections/12-footer/logo-ccl.svg',
   'sections/12-footer/icon-china.svg',
+  'sections/13-stages/etapa-1.png',
+  'sections/13-stages/etapa-2.png',
+  'sections/13-stages/etapa-3.png',
+  'sections/13-stages/metricas-3d.png',
+  'sections/13-stages/icon-check-orange.svg',
+  'sections/13-stages/icon-check-white.svg',
   'sections/shared/icon-quote.svg',
 ];
 
