@@ -5,13 +5,17 @@
  * 1072:17 (tarjetas) y 932:17 (nota del CBM). Medidas en px del artboard de 3973px, escaladas con --u.
  * En celular las tarjetas se deslizan (swipe), igual que el grupo 1072:16 del frame de teléfono.
  */
-import { Image } from 'astro:assets';
-import etapa1 from '../assets/stages/etapa-1.png';
-import etapa2 from '../assets/stages/etapa-2.png';
-import etapa3 from '../assets/stages/etapa-3.png';
-import metricas3d from '../assets/stages/metricas-3d.png';
-import checkOrange from '../assets/stages/check-orange.svg';
-import checkWhite from '../assets/stages/check-white.svg';
+import ResponsiveImage from './ResponsiveImage.astro';
+import { asset } from '../lib/assets';
+
+// Originales en assets-source/images/sections/13-stages/ (npm run deploy:assets los optimiza y sube al CDN).
+const IMG = '/images/sections/13-stages';
+const etapa1 = `${IMG}/etapa-1.png`;
+const etapa2 = `${IMG}/etapa-2.png`;
+const etapa3 = `${IMG}/etapa-3.png`;
+const metricas3d = `${IMG}/metricas-3d.png`;
+const checkOrange = asset(`${IMG}/icon-check-orange.svg`);
+const checkWhite = asset(`${IMG}/icon-check-white.svg`);
 
 const stages = [
   {
@@ -93,7 +97,7 @@ const stages = [
         <article class={`stage-card stage-card--${stage.theme}`} data-stage-card aria-label={`${stage.step}: ${stage.name}`}>
           {stage.badge && <span class="stage-card__badge font-epilogue">{stage.badge}</span>}
           <div class="stage-card__illustration" style={`--size: ${stage.illustrationSize}`}>
-            <Image src={stage.illustration} alt="" width={336} loading="lazy" />
+            <ResponsiveImage src={stage.illustration} alt="" width={336} height={336} sizes="(max-width: 1023px) 110px, 170px" />
           </div>
           <p class="stage-card__step font-epilogue">{stage.step}</p>
           <h3 class="stage-card__name font-epilogue">{stage.name}</h3>
@@ -102,14 +106,14 @@ const stages = [
           <div class="stage-card__metrics">
             <div class="stage-card__metric">
               <span class="stage-card__metric-art stage-card__metric-art--money" aria-hidden="true">
-                <Image src={metricas3d} alt="" width={960} loading="lazy" />
+                <ResponsiveImage src={metricas3d} alt="" width={1853} height={849} sizes="(max-width: 1023px) 160px, 240px" />
               </span>
               <strong class="font-sora">{stage.amount}</strong>
               <span class="stage-card__metric-label font-epilogue">Monto mínimo<br />de mercancía</span>
             </div>
             <div class="stage-card__metric">
               <span class="stage-card__metric-art stage-card__metric-art--volume" aria-hidden="true">
-                <Image src={metricas3d} alt="" width={960} loading="lazy" />
+                <ResponsiveImage src={metricas3d} alt="" width={1853} height={849} sizes="(max-width: 1023px) 160px, 240px" />
               </span>
               <strong class="font-sora">{stage.cbm}</strong>
               <span class="stage-card__metric-label font-epilogue">CBM máximo a importar</span>
@@ -121,7 +125,7 @@ const stages = [
           <ul class="stage-card__features font-epilogue">
             {stage.features.map((feature) => (
               <li class={feature.strong ? 'is-strong' : undefined}>
-                <img src={stage.check.src} width="38" height="38" alt="" aria-hidden="true" />
+                <img src={stage.check} width="38" height="38" alt="" aria-hidden="true" />
                 {feature.label}
               </li>
             ))}
@@ -268,7 +272,7 @@ const stages = [
     margin-left: calc(14 * var(--u));
   }
 
-  .stage-card__illustration img {
+  .stage-card__illustration :global(img) {
     display: block;
     width: calc(var(--size) * var(--u));
     height: calc(var(--size) * var(--u));
@@ -337,7 +341,7 @@ const stages = [
     overflow: hidden;
   }
 
-  .stage-card__metric-art img {
+  .stage-card__metric-art :global(img) {
     position: absolute;
     top: 0;
     height: 100%;
@@ -348,7 +352,7 @@ const stages = [
     width: calc(255 * var(--u));
   }
 
-  .stage-card__metric-art--money img {
+  .stage-card__metric-art--money :global(img) {
     left: -0.17%;
     width: 187.08%;
   }
@@ -357,7 +361,7 @@ const stages = [
     width: calc(235 * var(--u));
   }
 
-  .stage-card__metric-art--volume img {
+  .stage-card__metric-art--volume :global(img) {
     left: -102.77%;
     width: 202.95%;
   }
