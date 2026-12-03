@@ -1,8 +1,18 @@
 ---
 /**
  * CFG-26-0060: sección «Elige la etapa de tu importación» (landing CC y CC META).
- * Tres etapas en un carrusel que se desliza (swipe) en celular; en escritorio se ven las tres.
+ * Figma PROBUSINESS-LANDING-PAGE: frame «CARGA CONSOLIDADA», nodos 1028:432 / 1028:420 / 1028:426 (encabezado),
+ * 1072:17 (tarjetas) y 932:17 (nota del CBM). Medidas en px del artboard de 3973px, escaladas con --u.
+ * En celular las tarjetas se deslizan (swipe), igual que el grupo 1072:16 del frame de teléfono.
  */
+import { Image } from 'astro:assets';
+import etapa1 from '../assets/stages/etapa-1.png';
+import etapa2 from '../assets/stages/etapa-2.png';
+import etapa3 from '../assets/stages/etapa-3.png';
+import metricas3d from '../assets/stages/metricas-3d.png';
+import checkOrange from '../assets/stages/check-orange.svg';
+import checkWhite from '../assets/stages/check-white.svg';
+
 const stages = [
   {
     step: 'ETAPA 1',
@@ -11,6 +21,9 @@ const stages = [
     amount: 'US$ 1,500',
     cbm: 'Hasta 1 CBM',
     theme: 'light',
+    illustration: etapa1,
+    illustrationSize: 336,
+    check: checkOrange,
     features: [
       { label: 'Asesoría informativa', strong: true },
       { label: 'Almacenamiento de mercadería' },
@@ -26,7 +39,10 @@ const stages = [
     amount: 'US$ 5,000',
     cbm: 'Hasta 5 CBM',
     theme: 'orange',
-    badge: 'MÁS ELEGIDA',
+    badge: 'Más elegida',
+    illustration: etapa2,
+    illustrationSize: 324,
+    check: checkWhite,
     features: [
       { label: 'Asesoría personalizada', strong: true },
       { label: 'Almacenamiento de mercadería' },
@@ -42,6 +58,9 @@ const stages = [
     amount: 'US$ 10,000',
     cbm: 'Hasta 15 CBM',
     theme: 'dark',
+    illustration: etapa3,
+    illustrationSize: 330,
+    check: checkWhite,
     features: [
       { label: 'Mentoría exclusiva', strong: true },
       { label: 'Tarifa presencial*', strong: true },
@@ -54,368 +73,484 @@ const stages = [
 ];
 ---
 
-<section id="etapas" class="stages site-section--lg" aria-labelledby="stages-title">
-  <div class="site-container stages__layout">
+<section id="etapas" class="stages" aria-labelledby="stages-title">
+  <div class="site-container">
     <header class="stages__intro">
-      <p class="stages__eyebrow font-epilogue">DESCUBRE TU ETAPA COMO IMPORTADOR</p>
-      <h2 id="stages-title" class="stages__title section-title font-epilogue font-medium text-black">
-        Elige la <span class="text-probusiness-naranja font-semibold">etapa</span> de tu importación
+      <p class="stages__eyebrow font-epilogue">Descubre tu etapa como importador</p>
+      <h2 id="stages-title" class="stages__title font-epilogue">
+        Elige la <span class="stages__title-accent">etapa</span> <span class="stages__title-dark">de tu importación</span>
       </h2>
-      <p class="stages__lead">
+      <p class="stages__lead font-epilogue">
         Cada importador tiene necesidades distintas. Elige la etapa con la que más te identificas y te mostramos
-        cómo ProBusiness te acompaña en ella.
+        como ProBusiness te acompaña en ella.
       </p>
     </header>
+  </div>
 
-    <div class="stages__carousel">
-      <div class="stages__track" data-stages-track tabindex="0" aria-label="Etapas del importador">
-        {stages.map((stage, index) => (
-          <article class={`stage-card stage-card--${stage.theme}`} data-stage-card aria-label={`${stage.step}: ${stage.name}`}>
-            {stage.badge && <span class="stage-card__badge">{stage.badge}</span>}
-            <div class="stage-card__avatar" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
-                <circle cx="24" cy="24" r="22" class="stage-card__avatar-bg" />
-                <circle cx="24" cy="19" r="7" class="stage-card__avatar-fg" />
-                <path d="M11 38c2.5-7 7.5-10 13-10s10.5 3 13 10" class="stage-card__avatar-fg" stroke-width="0" />
-                {index > 0 && <circle cx="36" cy="13" r="4" class="stage-card__avatar-dot" />}
-                {index > 1 && <circle cx="12" cy="13" r="4" class="stage-card__avatar-dot" />}
-              </svg>
+  <div class="stages__carousel">
+    <div class="stages__track" data-stages-track tabindex="0" aria-label="Etapas del importador">
+      {stages.map((stage) => (
+        <article class={`stage-card stage-card--${stage.theme}`} data-stage-card aria-label={`${stage.step}: ${stage.name}`}>
+          {stage.badge && <span class="stage-card__badge font-epilogue">{stage.badge}</span>}
+          <div class="stage-card__illustration" style={`--size: ${stage.illustrationSize}`}>
+            <Image src={stage.illustration} alt="" width={336} loading="lazy" />
+          </div>
+          <p class="stage-card__step font-epilogue">{stage.step}</p>
+          <h3 class="stage-card__name font-epilogue">{stage.name}</h3>
+          <p class="stage-card__text font-epilogue">{stage.text}</p>
+
+          <div class="stage-card__metrics">
+            <div class="stage-card__metric">
+              <span class="stage-card__metric-art stage-card__metric-art--money" aria-hidden="true">
+                <Image src={metricas3d} alt="" width={960} loading="lazy" />
+              </span>
+              <strong class="font-sora">{stage.amount}</strong>
+              <span class="stage-card__metric-label font-epilogue">Monto mínimo<br />de mercancía</span>
             </div>
-            <p class="stage-card__step">{stage.step}</p>
-            <h3 class="stage-card__name font-epilogue">{stage.name}</h3>
-            <p class="stage-card__text">{stage.text}</p>
-
-            <div class="stage-card__metrics">
-              <div class="stage-card__metric">
-                <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" class="stage-card__metric-icon">
-                  <ellipse cx="12" cy="6" rx="7" ry="3" />
-                  <path d="M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6" />
-                  <path d="M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4" />
-                  <path d="M5 14v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4" />
-                </svg>
-                <strong>{stage.amount}</strong>
-                <span>Monto mínimo de mercancía</span>
-              </div>
-              <div class="stage-card__metric">
-                <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" class="stage-card__metric-icon">
-                  <path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z" />
-                  <path d="M3 7.5 12 12l9-4.5M12 12v9" />
-                </svg>
-                <strong>{stage.cbm}</strong>
-                <span>CBM máximo a importar</span>
-              </div>
+            <div class="stage-card__metric">
+              <span class="stage-card__metric-art stage-card__metric-art--volume" aria-hidden="true">
+                <Image src={metricas3d} alt="" width={960} loading="lazy" />
+              </span>
+              <strong class="font-sora">{stage.cbm}</strong>
+              <span class="stage-card__metric-label font-epilogue">CBM máximo a importar</span>
             </div>
+          </div>
 
-            <ul class="stage-card__features">
-              {stage.features.map((feature) => (
-                <li class={feature.strong ? 'is-strong' : ''}>
-                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                    <circle cx="8" cy="8" r="6.5" />
-                    <path d="m5.2 8.2 1.9 1.9 3.8-3.9" />
-                  </svg>
-                  {feature.label}
-                </li>
-              ))}
-            </ul>
+          <hr class="stage-card__divider" />
 
-            <a href="#contacto" class="stage-card__cta font-epilogue">Quiero importar</a>
-          </article>
-        ))}
-      </div>
-      <div class="stages__dots" data-stages-dots role="tablist" aria-label="Elegir etapa">
-        {stages.map((stage, index) => (
-          <button type="button" class:list={['stages__dot', { 'is-active': index === 0 }]} aria-label={`Ver ${stage.name}`} data-stage-dot={index}></button>
-        ))}
-      </div>
+          <ul class="stage-card__features font-epilogue">
+            {stage.features.map((feature) => (
+              <li class={feature.strong ? 'is-strong' : undefined}>
+                <img src={stage.check.src} width="38" height="38" alt="" aria-hidden="true" />
+                {feature.label}
+              </li>
+            ))}
+          </ul>
+
+          <a href="#contacto" class="stage-card__cta font-epilogue">Quiero importar</a>
+        </article>
+      ))}
+    </div>
+    <div class="stages__dots" role="tablist" aria-label="Elegir etapa">
+      {stages.map((stage, index) => (
+        <button type="button" class:list={['stages__dot', { 'is-active': index === 0 }]} aria-label={`Ver ${stage.name}`} data-stage-dot={index}></button>
+      ))}
     </div>
   </div>
+
+  <p class="stages__note font-sora">
+    Valor del CBM: <strong>US$ 475</strong>&nbsp; · &nbsp;Válido para carga confirmada en proceso de importación.&nbsp; · &nbsp;*Aplica términos y condiciones.
+  </p>
 </section>
 
 <style>
+  /* --u = 1px del artboard Figma (3973px), con tope en 1920px como el resto de la landing. */
   .stages {
+    --u: calc(min(100vw, 1920px) / 3973);
+    --naranja: #ff6a29;
     background: #ffffff;
+    padding-block: calc(160 * var(--u)) calc(200 * var(--u));
+    overflow: hidden;
   }
 
-  .stages__layout {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
+  /* ---------- Encabezado (1028:432, 1028:420, 1028:426) ---------- */
   .stages__intro {
-    max-width: 40rem;
+    padding-left: calc(156 * var(--u));
   }
 
   .stages__eyebrow {
-    margin: 0 0 0.5rem;
-    font-size: 0.8rem;
-    letter-spacing: 0.06em;
-    color: #f26b1d;
+    margin: 0;
+    font-size: max(0.85rem, calc(78 * var(--u)));
+    font-weight: 500;
+    line-height: 0.87;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+    color: var(--naranja);
   }
 
   .stages__title {
-    margin: 0;
+    max-width: 10.6em;
+    margin: max(1rem, calc(85 * var(--u))) 0 0;
+    font-size: max(1.9rem, calc(150 * var(--u)));
+    font-weight: 600;
+    line-height: 1.01;
+    letter-spacing: -0.06em;
+    color: #000000;
+  }
+
+  .stages__title-accent {
+    color: var(--naranja);
+  }
+
+  .stages__title-dark {
+    color: #212121;
   }
 
   .stages__lead {
-    margin: 1rem 0 0;
-    font-size: 1.05rem;
-    line-height: 1.5;
-    color: #1e2a3b;
+    max-width: 26.6em;
+    margin: max(1.25rem, calc(155 * var(--u))) 0 0;
+    font-size: max(1rem, calc(78 * var(--u)));
+    font-weight: 400;
+    line-height: 1.26;
+    color: #000000;
+  }
+
+  /* ---------- Tarjetas (1072:17) ---------- */
+  .stages__carousel {
+    margin-top: calc(135 * var(--u));
   }
 
   .stages__track {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(16.5rem, 1fr);
-    gap: 1rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 1rem;
-    padding: 1rem 0.25rem 1.25rem;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .stages__track::-webkit-scrollbar {
-    display: none;
+    grid-template-columns: repeat(3, calc(1203 * var(--u)));
+    justify-content: center;
+    align-items: start;
+    gap: calc(33 * var(--u));
+    /* aire para la sombra y la etiqueta «Más elegida» que sobresale arriba */
+    padding: calc(40 * var(--u)) calc(60 * var(--u)) calc(100 * var(--u));
   }
 
   .stage-card {
+    --card-text: #656565;
+    --card-strong: #000000;
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    scroll-snap-align: center;
-    border-radius: 1rem;
-    padding: 1.5rem 1.25rem 1.25rem;
-    box-shadow: 0 10px 30px rgba(23, 35, 58, 0.12);
-  }
-
-  .stage-card--light {
-    background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 100%);
-    color: #1e2a3b;
-    border: 1px solid #e5e7eb;
+    min-width: 0;
+    padding: calc(84 * var(--u)) calc(136 * var(--u)) calc(107 * var(--u));
+    border-radius: calc(38 * var(--u));
+    border: calc(2 * var(--u)) solid #c7c7c7;
+    background: linear-gradient(180deg, #ffffff 0%, #f2f2f2 100%);
+    box-shadow: 0 calc(4 * var(--u)) calc(91.3 * var(--u)) calc(17 * var(--u)) rgba(175, 175, 175, 0.4);
+    color: var(--card-strong);
   }
 
   .stage-card--orange {
-    background: linear-gradient(180deg, #ff7a1a 0%, #f25c05 100%);
-    color: #ffffff;
-    border: 1px solid #f25c05;
+    --card-text: #ffffff;
+    --card-strong: #ffffff;
+    border: calc(9 * var(--u)) solid #df3f00;
+    background: linear-gradient(180deg, #fd6814 0%, #fe540e 100%);
+    box-shadow: 0 calc(4 * var(--u)) calc(91.3 * var(--u)) calc(17 * var(--u)) rgba(255, 84, 16, 0.18);
   }
 
   .stage-card--dark {
-    background: linear-gradient(180deg, #2b2b2b 0%, #111111 100%);
-    color: #ffffff;
-    border: 1px solid #1f1f1f;
+    --card-text: #ffffff;
+    --card-strong: #ffffff;
+    background: linear-gradient(180deg, #303030 0%, #020202 100%);
   }
 
   .stage-card__badge {
     position: absolute;
-    top: -0.65rem;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 999px;
-    background: #d94a00;
-    padding: 0.2rem 0.75rem;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: #ffffff;
+    top: calc(-40 * var(--u));
+    left: calc(103 * var(--u));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(326 * var(--u));
+    height: calc(80 * var(--u));
+    border-radius: calc(52 * var(--u));
+    background: #df3f00;
+    box-shadow: 0 calc(4 * var(--u)) calc(70 * var(--u)) calc(22 * var(--u)) rgba(255, 84, 16, 0.12);
+    font-size: calc(36 * var(--u));
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
     white-space: nowrap;
+    color: #ffffff;
   }
 
-  .stage-card__avatar-bg { fill: #fff1e6; }
-  .stage-card__avatar-fg { fill: #f26b1d; }
-  .stage-card__avatar-dot { fill: #1e2a3b; }
-  .stage-card--orange .stage-card__avatar-bg { fill: rgba(255, 255, 255, 0.2); }
-  .stage-card--orange .stage-card__avatar-fg { fill: #ffffff; }
-  .stage-card--orange .stage-card__avatar-dot { fill: #ffd2b3; }
-  .stage-card--dark .stage-card__avatar-bg { fill: rgba(242, 107, 29, 0.18); }
-  .stage-card--dark .stage-card__avatar-dot { fill: #ffffff; }
+  .stage-card__illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(336 * var(--u));
+    height: calc(336 * var(--u));
+    margin-left: calc(14 * var(--u));
+  }
+
+  .stage-card__illustration img {
+    display: block;
+    width: calc(var(--size) * var(--u));
+    height: calc(var(--size) * var(--u));
+    object-fit: cover;
+  }
 
   .stage-card__step {
-    margin: 0.4rem 0 0;
-    font-size: 0.75rem;
+    margin: calc(81 * var(--u)) 0 0 calc(14 * var(--u));
+    font-size: calc(48 * var(--u));
     font-weight: 600;
-    letter-spacing: 0.05em;
-    opacity: 0.85;
+    line-height: 1.11;
+    color: var(--card-text);
   }
 
   .stage-card__name {
-    margin: 0;
-    font-size: 1.6rem;
-    font-weight: 600;
-    line-height: 1.1;
+    margin: calc(14 * var(--u)) 0 0 calc(14 * var(--u));
+    font-size: calc(96 * var(--u));
+    font-weight: 700;
+    line-height: 1.26;
+    color: var(--card-strong);
   }
 
   .stage-card__text {
-    margin: 0;
-    font-size: 0.85rem;
-    line-height: 1.4;
-    opacity: 0.85;
+    min-height: calc(3 * 1.16 * 48 * var(--u));
+    max-width: calc(926 * var(--u));
+    margin: calc(33 * var(--u)) 0 0 calc(14 * var(--u));
+    font-size: calc(48 * var(--u));
+    line-height: 1.16;
+    color: var(--card-text);
   }
 
   .stage-card__metrics {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-    margin-top: 0.25rem;
+    gap: calc(29 * var(--u));
+    margin-top: calc(56 * var(--u));
   }
 
   .stage-card__metric {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.2rem;
-    border-radius: 0.75rem;
-    padding: 0.75rem 0.5rem;
+    height: calc(491 * var(--u));
+    padding-top: calc(44 * var(--u));
+    border-radius: calc(38 * var(--u));
+    border: 1px solid #9c9c9c;
+    background: #faf9f7;
     text-align: center;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
   }
 
   .stage-card--orange .stage-card__metric {
-    background: rgba(0, 0, 0, 0.12);
-    border-color: rgba(255, 255, 255, 0.18);
+    border-color: #a62f00;
+    background: #dd3e00;
   }
 
   .stage-card--dark .stage-card__metric {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.1);
+    border-color: #535353;
+    background: #1d1d1d;
+  }
+
+  /* El arte 3D es una sola imagen con las dos piezas (moneda y caja); cada caja muestra su mitad, como en Figma. */
+  .stage-card__metric-art {
+    position: relative;
+    display: block;
+    height: calc(219 * var(--u));
+    overflow: hidden;
+  }
+
+  .stage-card__metric-art img {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    max-width: none;
+  }
+
+  .stage-card__metric-art--money {
+    width: calc(255 * var(--u));
+  }
+
+  .stage-card__metric-art--money img {
+    left: -0.17%;
+    width: 187.08%;
+  }
+
+  .stage-card__metric-art--volume {
+    width: calc(235 * var(--u));
+  }
+
+  .stage-card__metric-art--volume img {
+    left: -102.77%;
+    width: 202.95%;
   }
 
   .stage-card__metric strong {
-    font-size: 1rem;
+    margin-top: calc(21 * var(--u));
+    font-size: calc(58 * var(--u));
+    font-weight: 700;
+    line-height: 1.26;
+    white-space: nowrap;
+    color: var(--card-strong);
   }
 
-  .stage-card__metric span {
-    font-size: 0.7rem;
-    line-height: 1.2;
-    opacity: 0.8;
+  .stage-card__metric-label {
+    max-width: calc(375 * var(--u));
+    margin-top: calc(6 * var(--u));
+    font-size: calc(40 * var(--u));
+    line-height: 0.95;
+    color: var(--card-text);
   }
 
-  .stage-card__metric-icon {
-    fill: none;
-    stroke: #f26b1d;
-    stroke-width: 1.6;
-    stroke-linejoin: round;
+  .stage-card__divider {
+    width: calc(928 * var(--u));
+    margin: calc(69 * var(--u)) 0 0 calc(9 * var(--u));
+    border: 0;
+    border-top: calc(7 * var(--u)) solid #e9e9e9;
   }
 
-  .stage-card--orange .stage-card__metric-icon {
-    stroke: #ffffff;
+  .stage-card--orange .stage-card__divider {
+    border-top: calc(2 * var(--u)) solid var(--naranja);
+  }
+
+  .stage-card--dark .stage-card__divider {
+    border-top: max(1px, var(--u)) solid #e9e9e9;
   }
 
   .stage-card__features {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
-    margin: 0.5rem 0 0;
-    padding: 0.75rem 0 0;
+    margin: calc(105 * var(--u)) 0 0 calc(24 * var(--u));
+    padding: 0;
     list-style: none;
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
-    font-size: 0.8rem;
-  }
-
-  .stage-card--orange .stage-card__features,
-  .stage-card--dark .stage-card__features {
-    border-top-color: rgba(255, 255, 255, 0.18);
+    font-size: calc(44 * var(--u));
+    line-height: 1.55;
+    color: var(--card-strong);
   }
 
   .stage-card__features li {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: calc(29 * var(--u));
   }
 
   .stage-card__features li.is-strong {
     font-weight: 600;
   }
 
-  .stage-card__features svg {
+  .stage-card__features img {
     flex: none;
-    fill: none;
-    stroke: #f26b1d;
-    stroke-width: 1.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .stage-card--orange .stage-card__features svg {
-    stroke: #ffffff;
+    width: calc(38 * var(--u));
+    height: calc(38 * var(--u));
   }
 
   .stage-card__cta {
-    margin-top: auto;
-    display: block;
-    border-radius: 0.6rem;
-    padding: 0.8rem 1rem;
-    text-align: center;
-    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(175 * var(--u));
+    margin-top: calc(92 * var(--u));
+    border-radius: calc(33 * var(--u));
+    border: 1px solid #acacac;
+    background: linear-gradient(-90deg, #ff550f 10.19%, #f78c1d 80.95%);
+    box-shadow: 0 calc(4 * var(--u)) calc(65.3 * var(--u)) calc(11 * var(--u)) rgba(255, 106, 41, 0.26);
+    font-size: calc(54 * var(--u));
+    font-weight: 600;
+    line-height: 1.26;
     color: #ffffff;
     text-decoration: none;
-    background: linear-gradient(90deg, #ff8a3d 0%, #f25c05 100%);
-    box-shadow: 0 6px 16px rgba(242, 92, 5, 0.3);
-    transition: transform 0.15s ease;
-  }
-
-  .stage-card__cta:hover {
-    transform: translateY(-1px);
+    transition: transform 0.2s ease, filter 0.2s ease;
   }
 
   .stage-card--orange .stage-card__cta {
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    box-shadow: none;
+    border-color: #ffffff;
+  }
+
+  .stage-card__cta:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+
+  .stage-card__cta:focus-visible,
+  .stages__track:focus-visible {
+    outline: 2px solid #212121;
+    outline-offset: 3px;
+  }
+
+  /* ---------- Nota (932:17) ---------- */
+  .stages__note {
+    margin: calc(260 * var(--u)) auto 0;
+    padding-inline: 1.25rem;
+    max-width: calc(2900 * var(--u) + 2.5rem);
+    font-size: max(0.75rem, calc(48 * var(--u)));
+    line-height: 1.16;
+    text-align: center;
+    color: #656565;
+  }
+
+  .stages__note strong {
+    font-weight: 700;
+    color: #000000;
   }
 
   .stages__dots {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
+    display: none;
   }
 
-  .stages__dot {
-    width: 0.6rem;
-    height: 0.6rem;
-    border: 0;
-    border-radius: 999px;
-    padding: 0;
-    background: #d1d5db;
-    cursor: pointer;
-  }
-
-  .stages__dot.is-active {
-    background: #4b5563;
-  }
-
-  @media (min-width: 1024px) {
-    .stages__layout {
-      flex-direction: row;
-      align-items: center;
-      gap: 3rem;
+  /* ---------- Celular / tablet: carrusel con swipe ---------- */
+  @media (max-width: 1023px) {
+    .stages {
+      /* la tarjeta ocupa ~86% del ancho (máx. 360px) y todo su contenido escala con ella */
+      --u: calc(min(86vw, 360px) / 1203);
+      padding-block: 3.5rem 3rem;
     }
 
     .stages__intro {
-      flex: 0 0 22rem;
+      padding-left: 0;
+    }
+
+    .stages__eyebrow {
+      font-size: 0.8rem;
+    }
+
+    .stages__title {
+      margin-top: 0.75rem;
+      font-size: 2rem;
+    }
+
+    .stages__lead {
+      margin-top: 1rem;
+      font-size: 1rem;
     }
 
     .stages__carousel {
-      flex: 1 1 auto;
-      min-width: 0;
+      margin-top: 1.5rem;
     }
 
     .stages__track {
-      grid-auto-columns: 1fr;
-      overflow: visible;
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: calc(1203 * var(--u));
+      justify-content: start;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 7vw;
+      padding: 1.25rem 7vw 2rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
 
-    .stage-card--orange {
-      transform: translateY(-0.5rem);
+    .stages__track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .stage-card {
+      scroll-snap-align: center;
     }
 
     .stages__dots {
-      display: none;
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .stages__dot {
+      width: 0.6rem;
+      height: 0.6rem;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: #d4d4d4;
+      cursor: pointer;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .stages__dot.is-active {
+      width: 1.5rem;
+      background: var(--naranja);
+    }
+
+    .stages__note {
+      margin-top: 1.75rem;
+      font-size: 0.8rem;
     }
   }
 </style>
