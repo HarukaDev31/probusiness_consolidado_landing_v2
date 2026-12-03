@@ -360,5 +360,41 @@
     ],
     "defaultWidth": 768,
     "hasAvif": true
+  },
+  "/images/sections/13-stages/etapa-1.png": {
+    "widths": [
+      400,
+      480,
+      600
+    ],
+    "defaultWidth": 600,
+    "hasAvif": true
+  },
+  "/images/sections/13-stages/etapa-2.png": {
+    "widths": [
+      400,
+      600,
+      768
+    ],
+    "defaultWidth": 768,
+    "hasAvif": true
+  },
+  "/images/sections/13-stages/etapa-3.png": {
+    "widths": [
+      400,
+      600,
+      768
+    ],
+    "defaultWidth": 768,
+    "hasAvif": true
+  },
+  "/images/sections/13-stages/metricas-3d.png": {
+    "widths": [
+      400,
+      600,
+      768
+    ],
+    "defaultWidth": 768,
+    "hasAvif": true
   }
 }

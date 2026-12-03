@@ -60,6 +60,7 @@ Utilidades en `src/styles/figma-scale.css` (`.text-f-140`, `.text-f-65`, etc.).
 | 07 | ¿Por qué elegirnos? (6 cards) | `WhyChooseUs.astro` | 🟠 En progreso |
 | 08 | Testimonios / Casos de éxito | `Testimonials.astro` | 🟠 En progreso |
 | 09 | Próximas salidas marítimas | `MaritimeDepartures.astro` | 🟠 En progreso |
+| 09b | Elige la etapa de tu importación (3 etapas) — Figma `Q4VGK8iGJqag3aOWkLw2gq`, nodos `1028:420` / `1072:17` | `Stages.astro` | 🟢 Listo |
 | 10 | Formulario contacto | `ContactForm.astro` | 🟠 En progreso |
 | 11 | FAQ (8 preguntas) | `FAQ.astro` | 🟠 En progreso |
 | 12 | Footer naranja | `Footer.astro` | 🟠 En progreso |

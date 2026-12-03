@@ -25,6 +25,7 @@ const FOLDER_MAX = {
   '09-maritime': 1920,
   '10-contact': 768,
   '12-footer': 500,
+  '13-stages': 768,
 };
 
 const RASTER_EXT = new Set(['.png', '.jpg', '.jpeg']);
